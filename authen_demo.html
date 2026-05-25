@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AskVolt - Minimal Demo</title>
+    <style>
+        /* CSS Tối giản */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f4f4f9;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+        h2 { margin-top: 0; text-align: center; }
+        .form-group { margin-bottom: 1rem; }
+        label { display: block; margin-bottom: 0.5rem; font-weight: bold; font-size: 0.9rem; }
+        input[type="text"], input[type="email"], input[type="password"], input[type="file"] {
+            width: 100%; padding: 0.75rem; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;
+        }
+        button {
+            width: 100%; padding: 0.75rem; border: none; border-radius: 4px;
+            background-color: #007bff; color: white; font-size: 1rem; cursor: pointer; margin-top: 0.5rem;
+        }
+        button:hover { background-color: #0056b3; }
+        .btn-secondary { background-color: #f8f9fa; color: #333; border: 1px solid #ccc; }
+        .btn-secondary:hover { background-color: #e2e6ea; }
+        .btn-google { background-color: #db4437; }
+        .btn-google:hover { background-color: #c82333; }
+        .text-center { text-align: center; margin-top: 1rem; font-size: 0.9rem; }
+        a { color: #007bff; text-decoration: none; cursor: pointer; }
+        a:hover { text-decoration: underline; }
+        
+        /* Ẩn hiện các section */
+        .section { display: none; }
+        .section.active { display: block; }
+
+        /* Avatar Box */
+        .avatar-preview {
+            width: 100px; height: 100px; background-color: #e9ecef; border-radius: 50%;
+            margin: 0 auto 1rem auto; display: flex; align-items: center; justify-content: center; color: #aaa;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    
+    <div id="authSection" class="section active">
+        <h2 id="authTitle">Đăng Nhập</h2>
+        <div class="form-group" id="nameGroup" style="display: none;">
+            <label>Họ và Tên</label>
+            <input type="text" placeholder="Nhập họ tên">
+        </div>
+        <div class="form-group">
+            <label>Email</label>
+            <input type="email" placeholder="example@gmail.com">
+        </div>
+        <div class="form-group">
+            <label>Mật khẩu</label>
+            <input type="password" placeholder="••••••••">
+        </div>
+        <button id="btnSubmitAuth" onclick="login()">Đăng nhập</button>
+        <button class="btn-google">Đăng nhập bằng Google</button>
+        
+        <div class="text-center">
+            <a onclick="showSection('forgotSection')">Quên mật khẩu?</a> <br><br>
+            <span id="authToggleText">Chưa có tài khoản? <a onclick="toggleAuthMode()">Đăng ký</a></span>
+        </div>
+    </div>
+
+    <div id="forgotSection" class="section">
+        <h2>Khôi phục mật khẩu</h2>
+        <p style="font-size: 0.9rem; text-align: center; color: #666;">Nhập email của bạn để nhận link đặt lại mật khẩu.</p>
+        <div class="form-group">
+            <label>Email</label>
+            <input type="email" placeholder="example@gmail.com">
+        </div>
+        <button>Gửi link khôi phục</button>
+        <div class="text-center">
+            <a onclick="showSection('authSection')">Quay lại đăng nhập</a>
+        </div>
+    </div>
+
+    <div id="profileSection" class="section">
+        <h2>Hồ sơ của bạn</h2>
+        <div class="avatar-preview">Ảnh</div>
+        
+        <div class="form-group">
+            <label>Đổi Ảnh đại diện</label>
+            <input type="file" accept="image/*">
+        </div>
+        <div class="form-group">
+            <label>Họ và Tên</label>
+            <input type="text" value="Nguyễn Văn A">
+        </div>
+        <div class="form-group">
+            <label>Email (Không thể sửa)</label>
+            <input type="email" value="nguyenvana@gmail.com" disabled style="background-color: #e9ecef;">
+        </div>
+        
+        <button>Lưu thay đổi</button>
+        <button class="btn-secondary" onclick="showSection('passwordSection')">Đổi mật khẩu</button>
+        <button class="btn-secondary" style="color: red; border-color: red;" onclick="logout()">Đăng xuất</button>
+    </div>
+
+    <div id="passwordSection" class="section">
+        <h2>Đổi mật khẩu</h2>
+        <div class="form-group">
+            <label>Mật khẩu hiện tại</label>
+            <input type="password" placeholder="Nhập mật khẩu hiện tại">
+        </div>
+        <div class="form-group">
+            <label>Mật khẩu mới</label>
+            <input type="password" placeholder="Nhập mật khẩu mới">
+        </div>
+        <div class="form-group">
+            <label>Xác nhận mật khẩu mới</label>
+            <input type="password" placeholder="Nhập lại mật khẩu mới">
+        </div>
+        <button>Cập nhật mật khẩu</button>
+        <div class="text-center">
+            <a onclick="showSection('profileSection')">Quay lại Profile</a>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    // Hàm chuyển đổi giữa các màn hình
+    function showSection(sectionId) {
+        document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+        document.getElementById(sectionId).classList.add('active');
+    }
+
+    // Toggle giữa Đăng nhập và Đăng ký
+    let isLogin = true;
+    function toggleAuthMode() {
+        isLogin = !isLogin;
+        document.getElementById('authTitle').innerText = isLogin ? "Đăng Nhập" : "Đăng Ký";
+        document.getElementById('btnSubmitAuth').innerText = isLogin ? "Đăng nhập" : "Tạo tài khoản";
+        document.getElementById('nameGroup').style.display = isLogin ? "none" : "block";
+        document.getElementById('authToggleText').innerHTML = isLogin ? 
+            'Chưa có tài khoản? <a onclick="toggleAuthMode()">Đăng ký</a>' : 
+            'Đã có tài khoản? <a onclick="toggleAuthMode()">Đăng nhập</a>';
+    }
+
+    // Giả lập luồng đăng nhập thành công
+    function login() {
+        alert("Giả lập Đăng nhập thành công! Chuyển sang Profile.");
+        showSection('profileSection');
+    }
+
+    // Giả lập luồng đăng xuất
+    function logout() {
+        alert("Đã đăng xuất!");
+        showSection('authSection');
+    }
+</script>
+
+</body>
+</html>
